@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediLens AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background: linear-gradient(to right, #c2e9fb, #a1c4fd);
+      color: #333;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s;
+    }
+
+    .sidebar.collapsed {
+      width: 60px;
+    }
+
+    .toggle-btn {
+      font-size: 26px;
+      padding: 16px;
+      cursor: pointer;
+      color: white;
+      background: #222;
+      text-align: center;
+    }
+
+    .profile-section {
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom: 1px solid #444;
+    }
+
+    .profile-section img {
+      width: 50px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .profile-section span {
+      display: block;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-links a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #333;
+    }
+
+    .sidebar.collapsed .profile-section span,
+    .sidebar.collapsed .nav-links a span {
+      display: none;
+    }
+
+    .sidebar.collapsed .nav-links a {
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+
+    .logo-title img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 100px;
+    }
+
+    .logo-title h1 {
+      font-size: 40px;
+      font-weight: bold;
+      color: #006064;
+      margin: 0;
+    }
+
+    .main h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: #004d61;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 280px);
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .test-card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .test-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .test-card a {
+      text-decoration: none;
+      color: #007bff;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .test-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .main h1 {
+        font-size: 24px;
+      }
+
+      .sidebar {
+        position: fixed;
+        height: 100vh;
+        z-index: 100;
+      }
+
+      .main {
+        margin-left: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+    <div class="profile-section">
+      <img src="https://img.icons8.com/fluency/48/user-male-circle.png" alt="User Icon" />
+      <span id="sidebar-username">Welcome</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html"><span>Home</span></a>
+      <a href="profile.html"><span>Profile</span></a>
+      <a href="symptoms.html"><span>Disease Prediction</span></a>
+      <a href="history.html"><span>History</span></a> 
+      <a href="user_manual.html"><span>User Manual</span></a>
+      <a href="about.html"><span>About</span></a>
+      <a href="login.html" onclick="logout()"><span>Logout</span></a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="logo-title">
+      <img src="logo.jpeg" alt="MediLens AI Logo" />
+      <h1>MediLens AI</h1>
+    </div>
+    <h2>Select a Test</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <a href="kidney.html">Kidney Test</a>
+      </div>
+      <div class="test-card">
+        <a href="drug.html">Drug Detection</a>
+      </div>
+      <div class="test-card">
+        <a href="pneumonia.html">Pneumonia Test</a>
+      </div>
+      <div class="test-card">
+        <a href="skin.html">Skin Cancer Test</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    }
+
+    function logout() {
+      localStorage.removeItem('username');
+      localStorage.removeItem('email');
+    }
+
+    window.onload = function () {
+      const username = localStorage.getItem('username');
+      if (!username) {
+        window.location.href = "login.html";
+      } else {
+        document.getElementById("sidebar-username").innerText = `Welcome ${username}`;
+      }
+    }
+  </script>
+
+</body>
+</html>

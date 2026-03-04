@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drug Detection Test</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: linear-gradient(to right, #f5f7fa, #eaeaea);
+      color: #333;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toggle-btn {
+      font-size: 26px;
+      padding: 16px;
+      cursor: pointer;
+      color: white;
+      background: #222;
+      text-align: center;
+    }
+
+    .profile-section {
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom: 1px solid #444;
+    }
+
+    .profile-section img {
+      width: 50px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .profile-section span {
+      font-size: 14px;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-links a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #333;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 30px;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .logo-title img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 100px;
+    }
+
+    .logo-title h1 {
+      font-size: 40px;
+      font-weight: bold;
+      color: #006064;
+      margin: 0;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .upload-box {
+      background: #2196f3;
+      border-radius: 10px;
+      border: 2px dashed #ccc;
+      padding: 50px 30px;
+      text-align: center;
+      color: #333;
+      max-width: 600px;
+      width: 100%;
+      transition: border-color 0.3s ease;
+    }
+
+    .upload-box input[type="file"] { display: none; }
+
+    .upload-label {
+      display: inline-block;
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .drop-text {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #eee;
+    }
+
+    .result-text {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .upload-box.dragover {
+      border-color: #4CAF50;
+      background-color: #f1fdf2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+    <div class="profile-section">
+      <img src="https://img.icons8.com/fluency/48/user-male-circle.png" alt="User Icon" />
+      <span id="sidebar-username">Welcome</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="symptoms.html">Disease Prediction</a>
+      <a href="history.html"><span>History</span></a> 
+      <a href="user_manual.html">User Manual</a>
+      <a href="about.html">About</a>
+      <a href="login.html" onclick="logout()"><span>Logout</span></a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="logo-title">
+      <img src="logo.jpeg" alt="Logo" />
+      <h1>MediLens AI</h1>
+    </div>
+    <div class="title">Saliva Drug Detection Test</div>
+
+    <form id="form" class="upload-box">
+      <label for="image" class="upload-label">Choose File</label>
+      <input type="file" id="image" name="image" accept="application/pdf,image/*" required />
+      <div class="drop-text">or drop files here</div>
+    </form>
+
+    <p class="result-text" id="result"></p>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    }
+
+    function logout() {
+      localStorage.removeItem('username');
+      localStorage.removeItem('email');
+    }
+
+    window.onload = function () {
+      const username = localStorage.getItem('username');
+      if (!username) {
+        window.location.href = "login.html";
+      } else {
+        document.getElementById("sidebar-username").innerText = `Welcome ${username}`;
+      }
+    }
+
+    const form = document.getElementById('form');
+    const resultDisplay = document.getElementById('result');
+
+    async function upload(file) {
+      const formData = new FormData();
+      formData.append('image', file);
+
+      // ✅ Include email for history tracking
+      const email = localStorage.getItem('email');
+      if (email) {
+        formData.append('email', email);
+      }
+
+      // ✅ Full URL for local fetch
+      const res = await fetch('http://127.0.0.1:5000/predict/drug', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await res.json();
+      resultDisplay.innerText = data.prediction
+        ? `Result: ${data.prediction}`
+        : `Error: ${data.error}`;
+    }
+
+    form.addEventListener('change', () => {
+      const file = document.getElementById('image').files[0];
+      if (file) upload(file);
+    });
+
+    form.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      form.classList.add('dragover');
+    });
+
+    form.addEventListener('dragleave', () => {
+      form.classList.remove('dragover');
+    });
+
+    form.addEventListener('drop', (e) => {
+      e.preventDefault();
+      form.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      document.getElementById('image').files = e.dataTransfer.files;
+      if (file) upload(file);
+    });
+  </script>
+
+</body>
+</html>

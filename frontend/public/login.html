@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    .login-container {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+
+    .login-form {
+      position: relative;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 2rem;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      z-index: 1;
+      width: 300px;
+    }
+
+    .login-form input,
+    .login-form button {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .login-form button {
+      background-color: #4caf50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-form a {
+      color: #90caf9;
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: #ff9999;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .success-message {
+      color: #9fff9f;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <video class="video-bg" autoplay loop muted>
+      <source src="signup_background.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="login-form">
+      <h2>Sign In</h2>
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button onclick="login()">Sign In</button>
+      <p class="error-message" id="error-msg"></p>
+      <p class="success-message" id="success-msg"></p>
+      <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </div>
+  </div>
+
+  <script>
+    async function login() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorMsg = document.getElementById('error-msg');
+      const successMsg = document.getElementById('success-msg');
+
+      errorMsg.textContent = '';
+      successMsg.textContent = '';
+
+      if (!email || !password) {
+        errorMsg.textContent = "Please enter both email and password.";
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:5000/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Store username and email in localStorage
+          localStorage.setItem('username', result.username);
+          localStorage.setItem('email', result.email);
+
+          successMsg.textContent = "Login successful! Redirecting...";
+          setTimeout(() => {
+            window.location.href = "profile.html";
+          }, 1000);
+        } else {
+          errorMsg.textContent = "Invalid email or password.";
+        }
+      } catch (error) {
+        errorMsg.textContent = "Server error. Try again later.";
+        console.error("Login error:", error);
+      }
+    }
+  </script>
+
+</body>
+</html>

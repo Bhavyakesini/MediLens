@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Test History</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      background: #f4f4f4;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .toggle-btn {
+      font-size: 26px;
+      padding: 16px;
+      text-align: center;
+      background: #222;
+      cursor: pointer;
+    }
+
+    .profile-section {
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom: 1px solid #444;
+    }
+
+    .profile-section img {
+      width: 50px;
+      border-radius: 50%;
+    }
+
+    .profile-section span {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 15px 20px;
+      color: white;
+      text-decoration: none;
+      display: block;
+    }
+
+    .nav-links a:hover {
+      background: #333;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .history-item {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .history-item img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .details {
+      flex-grow: 1;
+    }
+
+    .details p {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+    <div class="profile-section">
+      <img src="https://img.icons8.com/fluency/48/user-male-circle.png" />
+      <span id="sidebar-username">Welcome</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="symptoms.html">Disease Prediction</a>
+      <a href="history.html"><span>History</span></a>
+      <a href="user_manual.html">User Manual</a>
+      <a href="about.html">About</a>
+      <a href="login.html" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <h1>Your Test History</h1>
+    <div id="history-container"></div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.querySelector('.sidebar').classList.toggle('collapsed');
+    }
+
+    function logout() {
+      localStorage.removeItem('username');
+      localStorage.removeItem('email');
+      window.location.href = 'login.html';
+    }
+
+    const username = localStorage.getItem('username');
+    const email = localStorage.getItem('email');
+
+    if (!email) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('sidebar-username').innerText = `Welcome ${username}`;
+    }
+
+    // ✅ FETCH from correct backend
+    fetch('http://127.0.0.1:5000/history', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    })
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById('history-container');
+      if (data.history && data.history.length > 0) {
+        data.history.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'history-item';
+          div.innerHTML = `
+            <img src="http://127.0.0.1:5000/image/${item.id}" alt="Test Image">
+            <div class="details">
+              <p><strong>Test Type:</strong> ${item.test_type}</p>
+              <p><strong>Result:</strong> ${item.result}</p>
+              <p><strong>Timestamp:</strong> ${item.uploaded_at}</p>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      } else {
+        container.innerHTML = "<p>No history found.</p>";
+      }
+    })
+    .catch(err => {
+      console.error('Error fetching history:', err);
+    });
+  </script>
+
+</body>
+</html>

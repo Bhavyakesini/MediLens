@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Manual - Medical Test Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background: linear-gradient(to right, #f5f7fa, #eaeaea);
+      color: #333;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s;
+    }
+
+    .sidebar.collapsed {
+      width: 60px;
+    }
+
+    .toggle-btn {
+      font-size: 26px;
+      padding: 16px;
+      cursor: pointer;
+      color: white;
+      background: #222;
+      text-align: center;
+    }
+
+    .profile-section {
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom: 1px solid #444;
+    }
+
+    .profile-section img {
+      width: 50px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .profile-section span {
+      display: block;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-links a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #333;
+    }
+
+    .sidebar.collapsed .profile-section span,
+    .sidebar.collapsed .nav-links a span {
+      display: none;
+    }
+
+    .sidebar.collapsed .nav-links a {
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .main h1 {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #005bea;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    ol {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .test-section {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+      margin-top: 50px;
+    }
+
+    .icon {
+      vertical-align: middle;
+      margin-right: 10px;
+      width: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        height: 100vh;
+        z-index: 100;
+      }
+
+      .main {
+        margin-left: 60px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+    <div class="profile-section">
+      <img src="https://img.icons8.com/fluency/48/user-male-circle.png" alt="User Icon" />
+      <span id="sidebar-username">Welcome</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html"><span>Home</span></a>
+      <a href="profile.html"><span>Profile</span></a>
+      <a href="symptoms.html"><span>Disease Prediction</span></a>
+      <a href="history.html"><span>History</span></a> 
+      <a href="user_manual.html"><span>User Manual</span></a>
+      <a href="about.html"><span>About</span></a>
+      <a href="login.html" onclick="logout()"><span>Logout</span></a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h1>How to Use the Medical Tests</h1>
+    <div class="container">
+
+      <div class="test-section">
+        <h2><img class="icon" src="https://img.icons8.com/fluency/48/kidney.png"/> Kidney Test</h2>
+        <ol>
+          <li>Click “Kidney Test” on the homepage.</li>
+          <li>Upload a kidney CT scan image (JPG or PNG).</li>
+          <li>Click “Predict” to process it.</li>
+          <li>You'll get a result like normal, cyst, stone, or tumor.</li>
+        </ol>
+      </div>
+
+      <div class="test-section">
+        <h2><img class="icon" src="https://img.icons8.com/fluency/48/lungs.png"/> Pneumonia Test</h2>
+        <ol>
+          <li>Go to the “Pneumonia Test”.</li>
+          <li>Upload a chest X-ray image.</li>
+          <li>Click “Predict”.</li>
+          <li>The result will show pneumonia detection status.</li>
+        </ol>
+      </div>
+
+      <div class="test-section">
+        <h2><img class="icon" src="https://img.icons8.com/fluency/48/test-tube.png"/> Drug Detection (PDF)</h2>
+        <ol>
+          <li>Navigate to the “Drug Detection” page.</li>
+          <li>Upload a PDF saliva drug report.</li>
+          <li>System reads drug names and levels automatically.</li>
+          <li>Results are shown clearly on screen.</li>
+        </ol>
+      </div>
+
+      <div class="test-section">
+        <h2><img class="icon" src="https://img.icons8.com/fluency/48/skin-care.png"/> Skin Cancer Test</h2>
+        <ol>
+          <li>Select “Skin Cancer Test”.</li>
+          <li>Upload a lesion image (clear and focused).</li>
+          <li>Click “Predict”.</li>
+          <li>Result shows type – benign or malignant.</li>
+        </ol>
+      </div>
+
+      <div class="test-section">
+        <h2><img class="icon" src="https://img.icons8.com/fluency/48/stethoscope.png"/> Disease Prediction (by Symptoms)</h2>
+        <ol>
+          <li>Click “Disease Prediction”.</li>
+          <li>Enter symptoms like fever, fatigue, etc.</li>
+          <li>Click “Predict”.</li>
+          <li>System will return possible diseases.</li>
+        </ol>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 Medical Test Portal | Built with ❤️ for HealthTech
+    </footer>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    }
+
+    function logout() {
+      localStorage.removeItem("username");
+      localStorage.removeItem("email");
+    }
+
+    window.onload = function () {
+      const username = localStorage.getItem("username");
+      if (!username) {
+        window.location.href = "login.html";
+      } else {
+        document.getElementById("sidebar-username").innerText = `Welcome ${username}`;
+      }
+    };
+  </script>
+
+</body>
+</html>

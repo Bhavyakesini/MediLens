@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Disease Prediction</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100%;
+      background-color: #f8f9fa;
+    }
+
+    body { display: flex; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background-color: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+
+    .sidebar.collapsed { width: 60px; }
+
+    .toggle-btn {
+      font-size: 26px;
+      padding: 16px;
+      cursor: pointer;
+      color: white;
+      background: #222;
+      text-align: center;
+    }
+
+    .profile-section {
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom: 1px solid #444;
+    }
+
+    .profile-section img {
+      width: 50px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .profile-section span {
+      display: block;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .nav-links { display: flex; flex-direction: column; }
+    .nav-links a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { background-color: #333; }
+
+    .sidebar.collapsed .profile-section span,
+    .sidebar.collapsed .nav-links a span {
+      display: none;
+    }
+
+    .sidebar.collapsed .nav-links a {
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 240px;
+      width: calc(100% - 240px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-box {
+      background-color: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .form-box h2 { margin-bottom: 10px; font-size: 24px; }
+    .form-box p { color: #555; font-size: 14px; margin-bottom: 30px; }
+
+    textarea {
+      width: 100%;
+      height: 130px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: none;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #ff5e78;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover { background-color: #e74c64; }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { width: 60px; }
+      .main { margin-left: 60px; width: calc(100% - 60px); }
+      .form-box { margin: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+    <div class="profile-section">
+      <img src="https://img.icons8.com/fluency/48/user-male-circle.png" alt="User Icon" />
+      <span id="sidebar-username">Welcome</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html"><span>Home</span></a>
+      <a href="profile.html"><span>Profile</span></a>
+      <a href="symptoms.html"><span>Disease Prediction</span></a>
+      <a href="history.html"><span>History</span></a> 
+      <a href="user_manual.html"><span>User Manual</span></a>
+      <a href="about.html"><span>About</span></a>
+      <a href="login.html" onclick="logout()"><span>Logout</span></a>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="form-box">
+      <h2><strong>Submit Your Symptoms</strong></h2>
+      <p>Please describe your symptoms. The system will predict a likely disease.</p>
+      
+      <form id="symptom-form">
+        <textarea id="symptoms" name="symptoms" placeholder="e.g. fever, headache, fatigue..." required></textarea>
+        <br>
+        <button type="submit">Submit</button>
+      </form>
+
+      <p id="result"></p>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    }
+
+    function logout() {
+      localStorage.removeItem('username');
+      localStorage.removeItem('email');
+    }
+
+    // Load username on sidebar
+    window.onload = function () {
+      const username = localStorage.getItem('username');
+      if (!username) {
+        window.location.href = "login.html";
+      } else {
+        document.getElementById("sidebar-username").innerText = `Welcome ${username}`;
+      }
+    };
+
+    document.getElementById('symptom-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const symptoms = document.getElementById('symptoms').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      try {
+        // Call Flask backend directly
+        const res = await fetch('http://127.0.0.1:5000/predict/symptoms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ symptoms: symptoms })
+        });
+
+        const data = await res.json();
+        document.getElementById('result').innerText = 
+          data.disease ? `Predicted Disease: ${data.disease}` : `Error: ${data.error}`;
+      } catch (err) {
+        document.getElementById('result').innerText = 'Error connecting to server.';
+        console.error(err);
+      }
+    });
+  </script>
+
+</body>
+</html>

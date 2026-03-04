@@ -1,0 +1,56 @@
+symptoms,doctor,disease
+"change in bowel habits,such as diarrhea,constipation,narrowing of the stool,blood in the stool,abdominal pain,unexplained weight loss",gastroenterologist,colorectal cancer
+"physical dependence on alcohol,tolerance to alcohol,withdrawal symptoms,impaired judgment,memory problems,liver damage,heart disease,cancer"," psychiatrist,addiction specialist",alcoholism
+"lump,unexplained weight loss,fatigue,changes in bowel,bladder habits,persistent cough,indigestion,unexplained bleeding or discharge",oncologist,cancer
+"lump,unexplained weight loss,fatigue,changes in bowel,bladder habits,persistent cough,indigestion,unexplained bleeding or discharge",oncologist,cancer
+"sudden weakness,numbness on one side of the body,difficulty speaking,confusion,trouble seeing in one eye,severe headache","neurologist,neurosurgeon",stroke
+"increased thirst,frequent urination,unexplained weight loss,fatigue,blurred vision,cuts that are slow to heal",endocrinologist,diabetes
+"increased thirst,frequent urination,unexplained weight loss,fatigue,blurred vision,cuts that are slow to heal",endocrinologist,diabetes
+"sudden weakness,numbness on one side of the body,confusion,difficulty speaking,trouble seeing in one eye,severe headache",neurologist ,stroke
+"fever,headache,stiff neck,nausea,vomiting,sensitivity to light","neurologist,neurosurgeon",bacterial meningitis 
+"fever,headache,stiff neck,nausea,vomiting,sensitivity to light","neurologist,neurosurgeon",bacterial meningitis
+"blood in the urine,pain or burning when urinating,frequent urination,urgency to urinate,incontinence",urologist,bladder cancer
+"fever,cough,sore throat,runny or stuffy nose,muscle aches,headache,fatigue","family doctor,urgent care",influenza
+"fever,cough,sore throat,runny or stuffy nose,muscle aches,headache,fatigue","family doctor,urgent care",flu
+"abdominal pain,bloating,constipation,diarrhea"," family doctor,gastroenterologist",irritable bowel syndrome (ibs)
+"fever,headache,stiff neck,nausea,vomiting,sensitivity to light","neurologist,neurosurgeon",meningitis
+"pain in the upper abdomen,indigestion,nausea,vomiting,weight loss",gastroenterologist ,stomach cancer
+"pain in the lower back or side,nausea,vomiting,blood in the urine",urologist,kidney stones 
+"pain in the upper abdomen,indigestion,nausea,vomiting",gastroenterologist,peptic ulcer disease 
+"fever,cough,shortness of breath,chest pain,fatigue","family doctor,pulmonologist",pneumonia
+"vomiting,diarrhea,jaundice,liver damage,death",gastroenterologist,aflatoxicosis
+"excessive worry,fear,anxiety that interfere with daily life","psychologist,psychiatrist",anxiety disorder
+"fever,cough,shortness of breath,chest pain,fatigue","family doctor,pulmonologist",pneumonia
+"abnormal pap test results,abnormal vaginal bleeding,pain during sex",gynecologist ,cervical cancer 
+"fever,cough,shortness of breath,chest pain,fatigue","family doctor,pulmonologist",pneumonia
+"memory loss,confusion,difficulty thinking,changes in personality or behavior",neurologist,alzheimer's disease
+"memory loss,confusion,difficulty thinking,changes in personality or behavior",neurologist,alzheimer's disease
+"fatigue,shortness of breath,pale skin,lightheadedness,dizziness", hematologist ,anemia
+"nausea,vomiting,diarrhea,abdominal cramps","family doctor,urgent care",food poisoning
+"memory loss,confusion,difficulty thinking,changes in personality or behavior",neurologist,alzheimer's disease
+"diarrhea,bloody stool,abdominal pain,weight loss",gastroenterologist ,ulcerative colitis
+"cough,mucus production,shortness of breath,chest pain","family doctor,pulmonologist",bronchitis
+"cough,mucus production,shortness of breath,chest pain","family doctor,pulmonologist",bronchitis
+"abnormal pap test results,abnormal vaginal bleeding,pain during sex",gynecologist,cervical cancer
+"pain in the lower right abdomen,nausea,vomiting,fever",surgeon,acute appendicitis
+"pain,swelling,stiffness in the joints",rheumatologist,rheumatoid arthritis
+"diarrhea,bloody stool,abdominal pain,weight loss",gastroenterologist,crohn's disease
+"pain,stiffness,swelling,inflammation in the joints",rheumatologist,arthritis
+"pain in the lower right abdomen,nausea,vomiting,fever",surgeon ,appendicitis
+"pain,stiffness,swelling,inflammation in the joints",rheumatologist,arthritis
+"extreme mood swings,from manito depression"," psychologist,psychiatrist",bipolar disorder
+"pain in the upper right abdomen,nausea,vomiting,fever",surgeon ,gallstones
+"fatigue,shortness of breath,pale skin,lightheadedness,dizziness",hematologist,anemia
+"memory loss,confusion,difficulty thinking,changes in personality or behavior",neurologist ,dementia
+"swollen,twisted veins,usually in the legs",vascular surgeon,varicose veins
+"widespread pain,fatigue,tenderness",rheumatologist ,fibromyalgi
+"pain,numbness,tingling in the arms or legs",vascular surgeon,peripheral artery disease
+"extreme mood swings,from manito depression","psychologist,psychiatrist",bipolar disorder
+"widespread pain,fatigue,tenderness",rheumatologist,fibromyalgia
+painful rash that follows nerve path,"family doctor,dermatologist ",shingles
+high levels of cholesterol in the blood,cardiologist,cholesterol
+"loose,watery stools","family doctor,urgent care",diarrhea
+"raised,rough growths on the skin",dermatologist,warts 
+"raised,rough growths on the skin", dermatologist,warts
+seizures, neurologist ,epilepsy
+seizures,neurologist,epilepsy 

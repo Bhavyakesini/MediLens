@@ -1,0 +1,13 @@
+*.h5
+*.keras
+models/
+uploads/
+__pycache__/
+venv/
+node_modules/
+*.h5
+*.keras
+__pycache__/
+venv/
+node_modules/
+uploads/

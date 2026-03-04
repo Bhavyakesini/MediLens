@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About - MediLens AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background: linear-gradient(to right, #f5f7fa, #eaeaea);
+      color: #333;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s;
+    }
+
+    .sidebar.collapsed {
+      width: 60px;
+    }
+
+    .toggle-btn {
+      font-size: 26px;
+      padding: 16px;
+      cursor: pointer;
+      color: white;
+      background: #222;
+      text-align: center;
+    }
+
+    .profile-section {
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom: 1px solid #444;
+    }
+
+    .profile-section img {
+      width: 50px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .profile-section span {
+      display: block;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-links a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #333;
+    }
+
+    .sidebar.collapsed .profile-section span,
+    .sidebar.collapsed .nav-links a span {
+      display: none;
+    }
+
+    .sidebar.collapsed .nav-links a {
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .main h1 {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #005bea;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .test-section {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        height: 100vh;
+        z-index: 100;
+      }
+
+      .main {
+        margin-left: 60px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+    <div class="profile-section">
+      <img src="https://img.icons8.com/fluency/48/user-male-circle.png" alt="User Icon" />
+      <span id="sidebar-username">Welcome</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html"><span>Home</span></a>
+      <a href="profile.html"><span>Profile</span></a>
+      <a href="symptoms.html"><span>Disease Prediction</span></a>
+      <a href="history.html"><span>History</span></a> 
+      <a href="user_manual.html"><span>User Manual</span></a>
+      <a href="about.html"><span>About</span></a>
+      <a href="login.html" onclick="logout()"><span>Logout</span></a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h1>About MediLens AI</h1>
+    <div class="container">
+      <div class="test-section">
+        <h2>🌐 Our Mission</h2>
+        <p>
+          MediLens AI is a next-generation medical diagnostic platform that brings artificial intelligence directly to the hands of users. 
+          Designed to assist patients and healthcare providers, our mission is to deliver quick, accurate, and accessible health insights using AI-powered tools.
+        </p>
+      </div>
+
+      <div class="test-section">
+        <h2>💡 What We Offer</h2>
+        <ul>
+          <li><strong>AI Image-Based Diagnosis</strong> – Upload images (e.g., CT scans, skin lesions) and get instant predictions like tumor, cyst, pneumonia, or cancer type.</li>
+          <li><strong>PDF Drug Detection</strong> – Upload saliva drug test reports in PDF format to automatically extract drug names and levels.</li>
+          <li><strong>Disease Prediction from Symptoms</strong> – Simply enter your symptoms and get likely disease suggestions using a trained ML model.</li>
+        </ul>
+      </div>
+
+      <div class="test-section">
+        <h2>🚀 Why MediLens AI?</h2>
+        <ul>
+          <li><strong>Fast, Intelligent & Reliable</strong> – Cutting-edge AI behind every test.</li>
+          <li><strong>User-Centric</strong> – Built for simplicity and speed. No medical expertise required.</li>
+          <li><strong>Comprehensive Testing</strong> – One platform. Multiple diagnosis tools.</li>
+        </ul>
+      </div>
+
+      
+    </div>
+
+    <footer>
+      © 2025 MediLens AI | Made with ❤️ by Team 14, 113, 126 & 25
+    </footer>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    }
+
+    function logout() {
+      localStorage.removeItem('username');
+      localStorage.removeItem('email');
+      window.location.href = 'login.html';
+    }
+
+    window.onload = function () {
+      const username = localStorage.getItem('username');
+      if (!username) {
+        window.location.href = "login.html";
+      } else {
+        document.getElementById("sidebar-username").innerText = `Welcome ${username}`;
+      }
+    }
+  </script>
+
+</body>
+</html>

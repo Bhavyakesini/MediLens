@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .signup-container {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .signup-form {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 2rem;
+      border-radius: 12px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      width: 300px;
+      backdrop-filter: blur(10px);
+      z-index: 1;
+    }
+
+    .signup-form input,
+    .signup-form button {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .signup-form button {
+      background-color: #2196f3;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .signup-form a {
+      color: #90caf9;
+      text-decoration: underline;
+      margin-top: 1rem;
+    }
+
+    .error-message {
+      color: #ff9999;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    .success-message {
+      color: #9fff9f;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <video class="video-bg" autoplay loop muted>
+      <source src="signup_background.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="signup-form">
+      <h2>Sign Up</h2>
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button onclick="signup()">Sign Up</button>
+      <p class="error-message" id="error-msg"></p>
+      <p class="success-message" id="success-msg"></p>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+
+  <script>
+    async function signup() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorMsg = document.getElementById('error-msg');
+      const successMsg = document.getElementById('success-msg');
+
+      errorMsg.textContent = '';
+      successMsg.textContent = '';
+
+      if (!name || !email || !password) {
+        errorMsg.textContent = "All fields are required.";
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:5000/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: name, email, password })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          successMsg.textContent = "Signup successful! Redirecting to login...";
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1500);
+        } else {
+          errorMsg.textContent = result.message || "Signup failed.";
+        }
+      } catch (error) {
+        errorMsg.textContent = "Server error. Try again later.";
+        console.error("Signup error:", error);
+      }
+    }
+  </script>
+
+</body>
+</html>
